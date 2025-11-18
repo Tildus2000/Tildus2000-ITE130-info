@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lär dig CSS — Enkla steg</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+    <h1>Lär dig CSS — Enkla, tydliga steg</h1>
+    <p class="lead">Snabbguide och övning för att komma igång med grundläggande CSS.</p>
+</header>
+
+<main>
+    <section class="steps">
+        <h2>Steg 1: Förstå vad CSS gör</h2>
+        <p>CSS (Cascading Style Sheets) bestämmer utseendet: färger, typsnitt, layout och mycket mer.</p>
+
+        <h2>Steg 2: Strukturera HTML</h2>
+        <p>Skapa enkel HTML med semantiska element: header, nav, main, section, footer.</p>
+
+        <h2>Steg 3: Använd selektorer</h2>
+        <p>Välj element du vill styla med tagg-, klass- eller id-selektorer.</p>
+
+        <h2>Steg 4: Lär dig de vanligaste egenskaperna</h2>
+        <ul>
+            <li>color, background-color</li>
+            <li>font-family, font-size, line-height</li>
+            <li>margin, padding, border</li>
+            <li>display, position, flex, grid</li>
+        </ul>
+
+        <h2>Steg 5: Öva med små projekt</h2>
+        <p>Gör en header, en kort innehållssida, eller layout med flexbox. Bygg vidare gradvis.</p>
+    </section>
+
+    <section class="examples">
+        <h2>Snabbt exempel</h2>
+        <pre><code>&lt;!-- HTML --&gt;
+&lt;button class="cta"&gt;Klicka&lt;/button&gt;
+
+&lt;!-- CSS --&gt;
+.cta {
+  background: #0069ff;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+}</code></pre>
+
+        <h2>Interaktiv övning</h2>
+        <p>Skriv CSS i textrutan nedan och se resultatet i rutan till höger.</p>
+        <div class="exercise">
+            <textarea id="cssInput" aria-label="CSS-editor">/* Prova: skriv .box { background: lightgreen; padding: 20px; } */</textarea>
+            <div class="preview">
+                <div class="box">Förhandsvisning</div>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="applyBtn">Applicera CSS</button>
+            <button id="resetBtn">Återställ</button>
+        </div>
+    </section>
+
+    <section class="resources">
+        <h2>Fortsätt lära</h2>
+        <ul>
+            <li><a href="https://developer.mozilla.org/sv/docs/Web/CSS" target="_blank" rel="noopener">MDN — CSS (på svenska)</a></li>
+            <li><a href="https://css-tricks.com/" target="_blank" rel="noopener">CSS-Tricks</a></li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Kort guide — börja smått och öva ofta.</p>
+</footer>
+
+<script>
+document.getElementById('applyBtn').addEventListener('click', () => {
+    const css = document.getElementById('cssInput').value;
+    let styleEl = document.getElementById('liveStyle');
+    if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'liveStyle';
+        document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = css;
+});
+
+// Enkel återställning
+document.getElementById('resetBtn').addEventListener('click', () => {
+    const defaultText = '/* Prova: skriv .box { background: lightgreen; padding: 20px; } */';
+    document.getElementById('cssInput').value = defaultText;
+    const styleEl = document.getElementById('liveStyle');
+    if (styleEl) styleEl.textContent = '';
+});
+</script>
+</body>
+</html>
