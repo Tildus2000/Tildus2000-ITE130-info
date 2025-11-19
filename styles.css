@@ -6,141 +6,373 @@
   --bg-base: #FCF4EB; /* Bakgrundsfärg för hela sidan */
   --brand-dark: #00352D; /* mörkgrön */
   --brand-accent: #FE4800; /* klar orange */
+  --schema-radius: 18px; /* default border-radius for schema cards */
+  --card-group-radius: 18px; /* separate radius for cards inside .card-group */
 
   /* övriga accent-variabler */
-  /* Removed accent variables as requested */
-}
+  /* styles.clean.css — non-destructive cleaned copy
+     This file is a working copy of styles.css with some selectors
+     commented-out that do not appear in the current `index.html`.
 
-html, body { height: 100%; background: var(--bg-base) !important; }
+     Commented selectors (safe to test):
+     - .logo
+     - .exercise, textarea, .preview
+     - .controls
+     - .steps, .examples, .resources heading rules
+     - .main (not used)
+     - .card.schema and its button overrides (we use student-card / schedule-card)
+     - duplicate .card-group > .card rules near the end
 
-body{
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  color: var(--brand-dark);
-  min-height: 100vh;
-  background: var(--bg-base);
-  position: relative;
-  overflow-x: hidden;
-  line-height: 1.5;
-  padding: 2rem 1.25rem;
-}
+     The original `styles.css` is untouched. Use this file for testing —
+     if everything looks ok we can permanently remove commented blocks.
+  */
 
-/* Stora, suddiga färgplattor (blobs) som ligger bakom allt innehåll */
-body::before,
-body::after{
-  content: "";
-  position: absolute;
-  width: 64vmax;
-  height: 64vmax;
-  border-radius: 50%;
-  filter: blur(90px) saturate(110%);
-  opacity: 0.75;
-  pointer-events: none;
-  z-index: 0;
-  transform-origin: center;
-  animation: floaty 10s ease-in-out infinite;
-}
+  /* --- begin copied content from styles.css (most rules preserved) --- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body::before{
-  left: -18vmax;
-  top: -12vmax;
-  background: transparent; /* accent removed */
-  animation-duration: 11s;
-}
+  :root{
+    /* Bakgrund och varumärkesfärger enligt önskemål */
+    --bg-base: #FCF4EB; /* Bakgrundsfärg för hela sidan */
+    --brand-dark: #00352D; /* mörkgrön */
+    --brand-accent: #FE4800; /* klar orange */
+    --schema-radius: 18px; /* default border-radius for schema cards */
+    --card-group-radius: 18px; /* separate radius for cards inside .card-group */
 
-body::after{
-  right: -16vmax;
-  bottom: -14vmax;
-  background: transparent; /* accents removed */
-  animation-duration: 13s;
-}
+    /* övriga accent-variabler */
+    /* Removed accent variables as requested */
+  }
 
-@keyframes floaty{
-  0%   { transform: translateY(0) rotate(0) scale(1); }
-  50%  { transform: translateY(-6%) rotate(6deg) scale(1.03); }
-  100% { transform: translateY(0) rotate(0) scale(1); }
-}
+  .btn-mdu-orange {
+    background-color: var(--brand-accent) !important; /* orange bakgrund */
+    border-color: var(--brand-accent) !important;
+    color: #fff !important;                           /* vit text */
+  }
 
-/* Se till att sidans innehåll ligger över blobs */
-header, main, footer, .exercise, .controls{ position: relative; z-index: 1; }
+  .btn-mdu-orange:hover,
+  .btn-mdu-orange:focus {
+    background-color: #e03f00 !important;             /* lite mörkare orange vid hover */
+    border-color: #e03f00 !important;
+    color: #fff !important;
+  }
 
-/* Layout och läsbarhet */
-main{ max-width: 900px; margin: 0 auto; }
-header{ text-align: center; padding: 2rem 0; }
-h1{ font-size: clamp(1.5rem, 3vw, 2.4rem); color: var(--brand-dark); }
-.lead{ color: rgba(11,18,32,0.9); margin-top: .5rem; }
 
-.steps h2, .examples h2, .resources h2{ color: var(--brand-dark); margin-top: 1.25rem; }
+  .navbar-logo {
+    height: 40px;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .5rem;
+    filter: brightness(0) invert(1); /* gör loggan ljus/vit */
+  }
 
-.exercise{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-textarea{ width: 100%; min-height: 160px; padding: .75rem; border-radius: 8px; border: 1px solid rgba(11,18,32,0.08); font-family: menlo, monospace; }
-.preview{ background: rgba(255,255,255,0.6); padding: 1rem; border-radius: 8px; border: 1px solid rgba(11,18,32,0.06); }
+  /* Navbar – bara vår mörkgröna main-nav */
+  .navbar.bg-mdu-green {
+    background-color: var(--brand-dark) !important;
+    color: #fff;
+  }
+  
 
-.controls{ margin-top: .75rem; display:flex; gap:.5rem; }
-.controls button{ background: var(--brand-accent); color: #fff; border: none; padding: .5rem .9rem; border-radius: 8px; cursor: pointer; }
-.controls button:hover{ filter: brightness(.95); }
 
-/* Liten, lekfull accent runt headeren - gömd om användaren vill */
-header::after{ display: none; }
+  .jumbotron.jumbotron-fluid {
+    background: rgba(255,255,255,0.78);
+    color: var(--brand-dark);
+    padding: 0;
+    margin-bottom: 0;
+    border: 1px solid rgba(3,53,45,0.06);
+    border-radius: var(--schema-radius);
+    box-shadow: 0 6px 18px rgba(3,53,45,0.04);
+  }
+  .kursoversikt-box {
+    .kursoversikt-box {
+    background: rgba(255,255,255,0.9);
+    border-radius: var(--schema-radius);
+    padding: 2rem 2.5rem;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.04);
+    border: 1px solid rgba(3,53,45,0.06);
+  }
 
-/* Responsiv: stapla exercise-kolumner under smal skärm */
-@media (max-width: 720px){
-  .exercise{ grid-template-columns: 1fr; }
-  body{ padding: 1rem; }
-}
+  }
 
-/* Länkar och brand */
-a{ color: var(--brand-dark); }
-.navbar-brand{ color: var(--brand-dark) !important; font-weight: 600; }
 
-/* Logotyp: gör SVG mindre och responsiv */
-.logo{ width: 200px; max-width: 100%; height: auto; display: block; }
+  .page-title {
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
 
-/* Small logo specifically for navbar */
-.navbar-brand .navbar-logo{ width: 100px; max-width: none; height: auto; display: inline-block; vertical-align: middle; margin-right: .5rem; }
+  .title-pill {
+    display: inline-block;                    /* gör pillen lagom bred */
+    background-color: var(--brand-accent);    /* MDU-orange */
+    color: #fff;
+    padding: 0.35rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
 
-/* Header logo placed above navbar */
-.header-logo{ width: 80px; height: auto; display: block; margin: 0 auto .5rem; }
-.header-logo-wrap{ text-align: center; }
 
-/* Extra: gör kod-pre mer läsbart */
-pre{ background: rgba(11,18,32,0.03); padding: .75rem; border-radius: 8px; overflow: auto; }
+  html, body { height: 100%; background: var(--bg-base) !important; }
 
-/* Bootstrap-överstyrningar: använd kursens varumärkesfärger */
-/* Knappar */
-.btn-primary, button.btn-primary{
-  background-color: var(--brand-accent) !important;
-  border-color: var(--brand-accent) !important;
-  color: #fff !important;
-}
-.btn-primary:hover, .btn-primary:focus{
-  background-color: #e03f00 !important;
-  border-color: #e03f00 !important;
-}
+  /* Bakgrundshjälpare som matchar HTML-klasserna */
+  .bg-mdu-cream {
+    background-color: var(--bg-base) !important;
+  }
 
-/* Navbar */
-.navbar, .navbar-light{
-  background-color: var(--brand-dark) !important; /* #00352D */
-  color: #fff;
-}
-/* Ensure brand and links are readable on dark background */
-.navbar .navbar-brand, .navbar .nav-link, .navbar .navbar-nav .nav-link{
-  color: #fff !important;
-}
-.navbar .navbar-toggler{ border-color: rgba(255,255,255,0.2); }
-.navbar .navbar-toggler-icon{ filter: invert(1) brightness(2); }
+  .bg-mdu-green {
+    background-color: var(--brand-dark) !important; /* mörkgrön navbar */
+  }
 
-/* Kort / paneler - gör dem diskreta så bakgrunden syns igenom */
-.card{
-  background: rgba(255,255,255,0.72) !important;
-  border: 1px solid rgba(3,53,45,0.06) !important;
-}
-.card .card-title, .card h5{ color: var(--brand-dark) !important; }
 
-/* Vanliga hjälpare */
-.bg-white{ background: transparent !important; }
-.text-primary{ color: var(--brand-dark) !important; }
+  body{
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        color: var(--brand-dark);
+        min-height: 100vh;
+        background: var(--bg-base);
+        position: relative;
+        overflow-x: hidden;
+      
+  }
 
-/* Länkhovring */
-a:hover{ opacity: .92; }
+  /* Stora, suddiga färgplattor (blobs) som ligger bakom allt innehåll */
+  body::before,
+  body::after{
+    content: "";
+    position: absolute;
+    width: 64vmax;
+    height: 64vmax;
+    border-radius: 50%;
+    filter: blur(90px) saturate(110%);
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 0;
+    transform-origin: center;
+    animation: floaty 10s ease-in-out infinite;
+  }
 
-/* Slut på lekfulla styles */
+  body::before{
+    left: -18vmax;
+    top: -12vmax;
+    background: transparent; /* accent removed */
+    animation-duration: 11s;
+  }
+
+  body::after{
+    right: -16vmax;
+    bottom: -14vmax;
+    background: transparent; /* accents removed */
+    animation-duration: 13s;
+  }
+
+  @keyframes floaty{
+    0%   { transform: translateY(0) rotate(0) scale(1); }
+    50%  { transform: translateY(-6%) rotate(6deg) scale(1.03); }
+    100% { transform: translateY(0) rotate(0) scale(1); }
+  }
+
+  /* Se till att sidans innehåll ligger över blobs */
+  header, main, footer, .exercise, .controls{ position: relative; z-index: 1; }
+
+  /* Layout och läsbarhet */
+  main{ max-width: 900px; margin: 0 auto; }
+  h1{ font-size: clamp(1.75rem, 3.6vw, 3rem); color: var(--brand-dark); margin-bottom: .75rem; }
+  /* .main is not used in the current HTML, commented out for testing */
+  /* .main{ max-width: 1100px; margin: 0 auto; } */
+  .lead{ color: rgba(11,18,32,0.9); margin-top: .5rem; }
+  header {
+    padding: 0;
+    margin: 0;
+    text-align: left;  /* eller ta bort helt */
+  }
+
+
+  /* Slightly larger lead text for better breathing space */
+  .lead{ font-size: 1.05rem; }
+
+  /* The following heading helpers don't appear in index.html; commented out for testing */
+  /* .steps h2, .examples h2, .resources h2{ color: var(--brand-dark); margin-top: 1.25rem; } */
+
+  /* The .exercise / textarea / .preview blocks are not used in the current HTML; comment out */
+  /*
+  .exercise{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  textarea{ width: 100%; min-height: 160px; padding: .75rem; border-radius: 8px; border: 1px solid rgba(11,18,32,0.08); font-family: menlo, monospace; }
+  .preview{ background: rgba(255,255,255,0.6); padding: 1rem; border-radius: 8px; border: 1px solid rgba(11,18,32,0.06); }
+  */
+
+  /* .controls not used in current HTML — commented out for testing */
+  /*
+  .controls{ margin-top: 1rem; display:flex; gap: .75rem; }
+  .controls button{ background: var(--brand-accent); color: #fff; border: none; padding: .6rem 1rem; border-radius: 8px; cursor: pointer; }
+  .controls button:hover{ filter: brightness(.95); }
+  */
+
+  /* Liten, lekfull accent runt headeren - gömd om användaren vill */
+  header::after{ display: none; }
+
+  /* Responsiv: stapla exercise-kolumner under smal skärm */
+  @media (max-width: 720px){
+    /* .exercise{ grid-template-columns: 1fr; } */
+    body{ padding: 1rem; }
+  }
+
+  /* Länkar och brand */
+  a{ color: var(--brand-dark); }
+
+
+  /* Logotyp: gör SVG mindre och responsiv */
+  /* .logo seems unused in current HTML; commented out for testing */
+  /* .logo{ width: 200px; max-width: 100%; height: auto; display: block; } */
+
+
+
+  /* Schema block: använd för schema-kort eller sektioner där du vill ändra
+     typsnitt, padding och knappstil centralt. Applicera med `class="schema"`. */
+  .schema{
+    background: rgba(255,255,255,0.92);
+    padding: 1rem 1rem;
+    border-radius: var(--schema-radius);
+    box-shadow: 0 6px 18px rgba(3,53,45,0.06);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: rgba(3,53,45,0.95);
+  }
+  .schema .schema-title{ font-size: 1.05rem; font-weight: 700; color: var(--brand-dark); margin-bottom: .5rem; }
+  .schema p{ margin: 0 0 .75rem 0; color: rgba(3,53,45,0.8); }
+  .schema .schema-meta{ font-size: .9rem; color: rgba(3,53,45,0.6); }
+  .schema .btn{ background: var(--brand-accent); color: #fff; border-radius: 8px; padding: .45rem .9rem; border: none; }
+  .schema .btn:hover{ filter: brightness(.95); }
+
+  /* The .card.schema button overrides are not used (we use btn-mdu-orange); comment out for testing */
+  /*
+  .card.schema .btn,
+  .card.schema .btn-primary{
+    background-color: #e03f00 !important;
+    border-color: #e03f00 !important;
+    color: #fff !important;
+  }
+  .card.schema .btn:hover,
+  .card.schema .btn-primary:hover{
+    filter: brightness(.95);
+    background-color: #d43a00 !important;
+    border-color: #d43a00 !important;
+  }
+  */
+
+  /* Apply rounding to card elements that also use the schema class
+     — use `class="card schema"` on the card to enable rounded corners. */
+  /* .card.schema{
+    border-radius: var(--schema-radius);
+    overflow: hidden; /
+  }
+  */
+
+
+  /* Extra: gör kod-pre mer läsbart */
+  pre{ background: rgba(11,18,32,0.03); padding: .75rem; border-radius: 8px; overflow: auto; }
+
+  /* Bootstrap-överstyrningar: använd kursens varumärkesfärger */
+  /* Knappar */
+  .btn-primary, button.btn-primary{
+    background-color: var(--brand-accent) !important;
+    border-color: var(--brand-accent) !important;
+    color: #fff !important;
+  }
+  .btn-primary:hover, .btn-primary:focus{
+    background-color: #e03f00 !important;
+    border-color: #e03f00 !important;
+  }
+
+
+  /* Kort / paneler - gör dem diskreta så bakgrunden syns igenom */
+  .card{
+    background: rgba(255,255,255,0.78) !important;
+    border: 1px solid rgba(3,53,45,0.06) !important;
+    border-radius: var(--schema-radius);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(3,53,45,0.04);
+  }
+  .card .card-title, .card h5{ color: var(--brand-dark) !important; }
+
+  /* Card-group: ge jämnt mellanrum mellan korten och låt dem brytas på små skärmar */
+  .card-group{
+    display: flex;
+    gap: 1.5rem; /* ökat avstånd mellan korten för mer luft */
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem; /* extra utrymme mellan kort-gruppen och efterföljande innehåll */
+  }
+  .card-group .card{
+    flex: 1 1 calc((100% - 3rem) / 3); /* tre kolumner med större gap */
+    min-width: 280px; /* brytpunkt för mobil */
+    border-radius: var(--card-group-radius); /* use card-group specific radius */
+    overflow: hidden;
+  }
+
+  /* På small screens: stapla korten och minska padding */
+  @media (max-width: 720px){
+    body{ padding: 0 1.25rem 1.25rem; }
+    .card-group .card{ flex: 1 1 100%; }
+    .lead{ font-size: 1rem; }
+  }
+
+
+  /* Ge kortens innehåll lite mer inre luft */
+  .card .card-body{ padding: 1.25rem; }
+
+  /* Vanliga hjälpare */
+  .bg-white{ background: transparent !important; }
+  .text-primary{ color: var(--brand-dark) !important; }
+
+  /* Länkhovring */
+  a:hover{ opacity: .92; }
+
+  /* Slut på lekfulla styles */
+  /* The duplicate .card-group > .card rules were commented out below for testing: */
+  /*
+  .card-group > .card {
+    flex: 1 1 calc((100% - 3rem) / 3);
+    min-width: 280px;
+    border-radius: var(--card-group-radius) !important;
+    overflow: hidden;
+  }
+  .card-group > .card:not(:last-child),
+  .card-group > .card:not(:first-child) {
+    border-top-left-radius: var(--card-group-radius) !important;
+    border-top-right-radius: var(--card-group-radius) !important;
+    border-bottom-left-radius: var(--card-group-radius) !important;
+    border-bottom-right-radius: var(--card-group-radius) !important;
+  }
+  */
+
+
+
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: var(--brand-dark);
+    min-height: 100vh;
+    background: var(--bg-base);
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.5;
+    padding: 0 1.25rem 2rem;  /* ingen padding-top längre */
+  }
+  .navbar-logo {
+    height: 40px;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .5rem;
+    filter: brightness(0) invert(1); /* gör loggan ljus/vit mot mörk bakgrund */
+  }
+
+
+  .schedule-card,
+  .student-card {
+    border-radius: 18px;
+  }
+
+
+  /* Alla kort-liknande boxar ska ha samma rundning */
+  .kursoversikt-box,
+  .schedule-card,
+  .student-card {
+    border-radius: var(--schema-radius);
+    overflow: hidden;
+  }
+
+  /* --- end copied content --- */

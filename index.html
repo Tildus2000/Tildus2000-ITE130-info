@@ -4,17 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ITE 130 — Interaktiva användargränssnitt — MDU</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-  </head>
-  <body>
-    <header class="container">
-      <div class="header-logo-wrap">
-        <img src="MDU logotyp.svg" class="header-logo" alt="MDU logotyp">
-      </div>
-      <nav class="navbar navbar-expand-md navbar-light">
-        <a class="navbar-brand" href="index.html">ITE 130 — MDU</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-mdu-cream">
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-mdu-green shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="MDU logotyp.svg" class="navbar-logo mr-2" alt="MDU logotyp">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"
+                aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -26,43 +28,104 @@
             <li class="nav-item"><a class="nav-link" href="#contact">Kontakt</a></li>
           </ul>
         </div>
-      </nav>
-    </header>
-
-    <main class="container">
+      </div>
+    </nav>
+  </header>
+  <main class="container">
       <section class="hero mt-4">
-        <h1>Välkommen till ITE 130</h1>
-        <p class="lead">Kursen om interaktiva användargränssnitt — här hittar du schema, uppgifter och resurser.</p>
+        <h1 class="display-4 page-title">
+  <span class="title-pill">Välkommen till ITE 130</span>
+</h1>
+
+        <p class="lead">Kursen om interaktiva användargränssnitt! Där du lär dig att själv bygga responsiva, användarvänliga gränssnitt - med Git, HTML,CSS m.m</p>
       </section>
 
-      <section class="row mt-4">
-        <div class="col-md-8">
-          <h2>Kursöversikt</h2>
-          <p>ITE 130 lär ut grunderna i design och implementering av interaktiva användargränssnitt: användarcentrerad design, prototypning, tillgänglighet och responsiva mönster.</p>
+      <section class="py-5">
+  <div class="container">
 
-          <h3>Lärmål</h3>
-          <ul>
-            <li>Förstå principer för interaktiv design</li>
-            <li>Skapa enkla prototyper och interaktiva komponenter</li>
-            <li>Tillämpa tillgänglighetsprinciper</li>
-          </ul>
+    <!-- Kursöversikt-jumbotronen -->
+    <div class="jumbotron jumbotron-fluid kursoversikt-box mb-4">
+      <div class="container px-0">
+        <h2 class="display-4">Kursöversikt</h2>
+        <p class="lead">
+          Kursen interaktiva användargränssnitt 
+          lär ut grunderna i att designa och implementering av interaktiva användargränssnitt:
+         Genom användarcentrerad design, prototypning och responsiva mönster.
+          Det tre övergippande områden är:
+        </p>
+      </div>
+    </div>
 
-        
+    <!-- Kort som hör till kursöversikten -->
+    <div class="card-group">
+      <div class="card fun-card">
+        <div class="card-body">
+          <h3 class="h5 card-title">Grunder i design</h3>
+          <p> Genom Färg, typografi, layout få en försteålse för hur man skapar tydlig information.</p>
         </div>
+      </div>
 
-        <aside class="col-md-4">
-          <div class="card mb-3">
-            <div class="card-body">
-              <h5 class="card-title">Schema</h5>
-              <p class="card-text">Föreläsningar: Tisdag 10:00–12:00<br>Uppgifter: Torsdag Pro1 </p>
-              <a href="assignments.html" class="btn btn-primary">Se uppgifter</a>
-            </div>
-          </div>
+      <div class="card fun-card">
+        <div class="card-body">
+          <h3 class="h5 card-title">Interaktivitet</h3>
+          <p>Bygga komponenter med HTML och CSS som kan interagera med användaren.</p>
+        </div>
+      </div>
 
-         
+      <div class="card fun-card">
+        <div class="card-body">
+          <h3 class="h5 card-title">Samarbete genom Git</h3>
+          <p>Lär dig jobba tillsammans i repo, brancher och pull requests genom git och github .</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      
+  </div>
+
+   <section class="py-4 section-tight"></section>
+  <div class="container">
+    <div class="row align-items-stretch">
+     
+
+
+      <!-- Student berättar -->
+      <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="card student-card h-100">
+          <div class="card-body">
+            <h2 class="h5 mb-3">Student berättar</h2>
+            <p class="mb-3">
+              "Jag läste ITE 130 förra terminen och det gav mig både praktiska verktyg och självförtroende
+              att bygga interaktiva prototyper. Läraren var hjälpsam och uppgifterna var tydliga — jag
+              rekommenderar kursen varmt!"
+            </p>
+            <p class="mb-3 text-muted">
+              <strong>Lisa</strong> — tidigare student
+            </p>
+            <a href="#" class="btn btn-mdu-orange">Läs mer</a>
           </div>
-        </aside>
-      </section>
+        </div>
+      </div>
+
+      <!-- Schema -->
+      <div class="col-lg-4">
+        <div class="card schedule-card h-100">
+          <div class="card-body">
+            <h2 class="h5 mb-3">Schema</h2>
+            <p class="mb-2"><strong>Föreläsningar:</strong> Tisdag 10:00–12:00</p>
+            <p class="mb-4"><strong>Uppgifter:</strong> Torsdag Lab1</p>
+            <a href="#" class="btn btn-mdu-orange btn-block mb-2">Se uppgifter</a>
+            <small class="text-muted">Tips: lägg tiderna i din kalender direkt!</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       
     </main>
@@ -74,5 +137,11 @@
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
     <script src="scripts.js"></script>
+
+
   </body>
 </html>
+
+
+
+      
